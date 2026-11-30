@@ -10,6 +10,7 @@ func epusdtInit(engine *gin.Engine) {
 	epHdr := new(epusdt.Epusdt)
 	{
 		epGrp.GET("/checkout/:trade_id", epHdr.Checkout)
+		epGrp.POST("/submit-tx-hash/:trade_id", epHdr.SubmitTxHash)
 	}
 
 	orderGrp := engine.Group("/api/v1/order")
